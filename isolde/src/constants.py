@@ -17,6 +17,8 @@ from openmm.app import CutoffNonPeriodic, HBonds
 import sys
 if sys.platform=='linux':
     _default_gpu_platform = "CUDA"
+elif sys.platform=='darwin':
+    _default_gpu_platform = "Metal"
 else:
     _default_gpu_platform = "HIP"
 
@@ -60,7 +62,7 @@ class _Defaults:
         # Simulation parameters
         ###
         'OPENMM_DEFAULT_PLATFORM':    _default_gpu_platform,
-        'OPENMM_PLATFORMS':           ('CUDA', 'HIP', 'Metal', 'OpenCL', 'CPU', 'Reference'), 
+        'OPENMM_PLATFORMS':           ('Metal', 'CUDA', 'HIP', 'OpenCL', 'CPU', 'Reference') if sys.platform=='darwin' else ('CUDA', 'HIP', 'Metal', 'OpenCL', 'CPU', 'Reference'), 
         'DEVICE_INDEX':               None,
         'OPENMM_FORCEFIELD':          'amber14',
         'OPENMM_INTEGRATOR_TYPE':     VariableLangevinIntegrator,

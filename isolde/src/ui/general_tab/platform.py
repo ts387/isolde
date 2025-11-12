@@ -48,13 +48,14 @@ class ComputationalPlatformDialog(UI_Panel_Base):
         pcb = self.platform_combo_box
         pcb.addItems(platform_names)
 
-        if "CUDA" not in platform_names and "OpenCL" not in platform_names:
-            self.session.logger.warning('WARNING: no OpenCL or compatible CUDA '
-                'drivers detected! While it is theoretically possible to run '
+        if "CUDA" not in platform_names and "OpenCL" not in platform_names and "Metal" not in platform_names:
+            self.session.logger.warning('WARNING: no GPU compute platform '
+                '(CUDA, OpenCL, or Metal) detected! While it is theoretically possible to run '
                 'ISOLDE using CPU only, in practice it is prohibitively slow. '
                 'If you have a suitable GPU in your machine, please check that you '
                 'have the recommended drivers from the manufacturer installed. '
-                'The current required CUDA version is 11.2 - if installed, please '
+                'For macOS with Apple Silicon (M1/M2/M3/M4), Metal should be automatically available. '
+                'For CUDA, the current required version is 11.2 - if installed, please '
                 'make sure this is on your library path before starting ChimeraX.')
         
         # Set to the preferred or, failing that, fastest available platform

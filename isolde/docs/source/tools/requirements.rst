@@ -17,10 +17,14 @@ Hardware
 
 The most important factor in getting the best out of ISOLDE is your GPU. ISOLDE
 (or, to be more precise, the OpenMM library on which ISOLDE depends) relies on
-GPU acceleration (via OpenCL or CUDA) to deliver sufficient molecular dynamics
-performance for interactive simulations. As a minimum you will need an OpenCL
-1.2 compatible GPU (don't worry - this describes almost every GPU manufactured
-in at least the past 10 years), with the manufacturer's drivers installed.
+GPU acceleration (via Metal, CUDA, or OpenCL) to deliver sufficient molecular dynamics
+performance for interactive simulations.
+
+For macOS with Apple Silicon (M1, M2, M3, M4 chips), ISOLDE uses the Metal compute
+framework for GPU acceleration, providing excellent performance on these modern Macs.
+For other systems, you will need either a CUDA-compatible Nvidia GPU or an OpenCL
+1.2 compatible GPU (which describes almost every GPU manufactured in at least the
+past 10 years), with the manufacturer's drivers installed.
 
 ISOLDE is designed to provide optimum performance on consumer-level "gaming"
 hardware. Currently, by far the best performance is seen on Nvidia GPUs.
@@ -33,12 +37,15 @@ coordinate updates per second (at 50 simulation timesteps per coordinate update)
 while maintaining >50 fps graphics. For non-interactive "settling" of big
 models, ISOLDE successfully simulates 4v9o on a GTX 1070 GPU (8GB onboard RAM):
 four (!) ribosomes in the asymmetric unit of a 2.9Å crystal - 991,533 atoms
-including hydrogens. On the other end of the scale, my 13" MacBook Air is a
-little trooper, achieving usable performance for a few dozen residues at a time
-(enough to tweak a problematic loop or fix local rotamer/backbone errors). For
-lower-end hardware like this, ISOLDE also provides a slightly lower-fidelity
-"quick" simulation mode which provides significantly improved speed at the
-expense of somehwat less realistic treatment of electrostatic interactions.
+including hydrogens. On the other end of the scale, MacBooks with Apple Silicon
+(M1/M2/M3/M4) provide excellent performance through the Metal compute framework,
+with even the base M1 chip achieving very good performance for typical modeling
+tasks. Older Intel-based MacBooks (like the 13" MacBook Air referenced in earlier
+documentation) can still achieve usable performance for a few dozen residues at a
+time (enough to tweak a problematic loop or fix local rotamer/backbone errors). For
+lower-end hardware, ISOLDE also provides a slightly lower-fidelity "quick" simulation
+mode which provides significantly improved speed at the expense of somewhat less
+realistic treatment of electrostatic interactions.
 
 
 

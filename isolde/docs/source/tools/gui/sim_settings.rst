@@ -27,17 +27,19 @@ selection the slower the simulation.
 
 The selection size you can make while still achieving reasonably interactive
 performance is primarily dependent on your GPU (which does essentially all of
-the hard work of running the simulation). On a modern Nvidia RTX GPU, you 
-should be able to run simulations up to about 1000 mobile residues before 
-performance becomes seriously constraining. Note that *graphics* performance
-(that is, responsiveness of the display when rotating, translating, zooming
-etc.) is only weakly affected by simulation size, and remains above 30 fps
-under most circumstances. At the other end of the scale, small onboard GPUs
-such as those found in pre-M1 MacBooks manage surprisingly well, providing 
-usably interactive performance for a few dozen mobile residues. If you have 
-good-quality data (better than about 3 Angstroms resolution), you can get 
-significantly improved performance at the expense of less realistic 
-electrostatic interactions by choosing the Lowest/Fastest option in 
+the hard work of running the simulation). On a modern Nvidia RTX GPU, you
+should be able to run simulations up to about 1000 mobile residues before
+performance becomes seriously constraining. MacBooks with Apple Silicon
+(M1/M2/M3/M4) also provide excellent performance using the Metal compute framework,
+with good interactive performance for typical modeling tasks. Note that *graphics*
+performance (that is, responsiveness of the display when rotating, translating,
+zooming etc.) is only weakly affected by simulation size, and remains above 30 fps
+under most circumstances. At the lower end of the scale, small onboard GPUs
+such as those found in older Intel-based laptops can still manage surprisingly well,
+providing usably interactive performance for a few dozen mobile residues. If you have
+good-quality data (better than about 3 Angstroms resolution), you can get
+significantly improved performance at the expense of less realistic
+electrostatic interactions by choosing the Lowest/Fastest option in
 the "Sim Fidelity/Speed" widget on ISOLDE's General tab.
 
 The maximum sized model that will successfully run **non** interactively is a

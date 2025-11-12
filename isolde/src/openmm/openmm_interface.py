@@ -1364,12 +1364,20 @@ class SimHandler:
         platform = openmm.Platform.getPlatformByName(params.platform)
 
         properties = {}
+
+        # Metal-specific optimizations
+        if params.platform=='Metal':
+            # Use mixed precision for better performance on Apple Silicon
+            properties['Precision'] = 'mixed'
+
         device_index = params.device_index
         if device_index is not None:
             if params.platform=="CUDA":
                 properties['CudaDeviceIndex']=str(device_index)
             elif params.platform=='OpenCL':
                 properties['OpenCLDeviceIndex']=str(device_index)
+            elif params.platform=='Metal':
+                properties['DeviceIndex']=str(device_index)
 
 
         from openmm import app
